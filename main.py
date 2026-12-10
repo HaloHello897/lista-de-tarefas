@@ -54,8 +54,7 @@ while True:
     elif user_action.startswith("editar"):
         try:
                 number = int(user_action[7:])
-                # or
-                #number = int(input("Number of the todo to edit: \n"))
+
                 number = number - 1
 
                 todos = get_todos()
@@ -70,7 +69,7 @@ while True:
     elif user_action.startswith("completar"):
         try:
 
-            #number = int(input("Number of the todo to complete: \n"))
+
             # or
             number = int(user_action[10:])
             todos = get_todos()
