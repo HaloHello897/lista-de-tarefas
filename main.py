@@ -8,7 +8,7 @@ from functions import get_todos, write_todos
 now = time.strftime("%d %b, %Y %H:%M:%S")
 print("É dia", now)
 
-user_prompt = "Type add,show, edit, complete or exit:\n"
+user_prompt = "Digite adicionar, mostrar, editar, completar ou sair:\n"
 
 # gets user input and strips space characters from it
 while True:
@@ -16,8 +16,8 @@ while True:
     user_action = user_action.strip()
 
 
-    if user_action.startswith("add"):
-        todo = user_action[4:]
+    if user_action.startswith("adicionar"):
+        todo = user_action[10:]
 
         # file = open('todos.txt', 'r')
         # todos = file.readlines()
@@ -32,7 +32,7 @@ while True:
         # writes todos in the file
         write_todos(todos)
 
-    elif user_action.startswith("show"):
+    elif user_action.startswith("mostrar"):
         todos = get_todos()
 
 
@@ -51,28 +51,28 @@ while True:
             item = item.title()
             print(f"{index + 1}: {item}")
 
-    elif user_action.startswith("edit"):
+    elif user_action.startswith("editar"):
         try:
-                # number = int(user_action[5:])
+                number = int(user_action[7:])
                 # or
-                number = int(input("Number of the todo to edit: \n"))
+                #number = int(input("Number of the todo to edit: \n"))
                 number = number - 1
 
                 todos = get_todos()
-                new_todo = input("Enter new todo: \n")
+                new_todo = input("Escreva a nova tarefa: \n")
                 todos[number] = new_todo + '\n'
 
                 write_todos(todos)
         except ValueError:
-            print("your command is not valid")
+            print("seu comando não é válido")
             continue
 
-    elif user_action.startswith("complete"):
+    elif user_action.startswith("completar"):
         try:
 
-            number = int(input("Number of the todo to complete: \n"))
+            #number = int(input("Number of the todo to complete: \n"))
             # or
-            # number = int(user_action[9:])
+            number = int(user_action[10:])
             todos = get_todos()
 
             index = number - 1
@@ -81,17 +81,17 @@ while True:
 
             write_todos(todos)
 
-            message = f"Todo {todo_to_remove} was removed from the list"
+            message = f"Tarefa {todo_to_remove} foi removida da lista"
             print(message)
 
         except IndexError:
-            print("There is no item with that number")
+            print("não há um item com esse número, tente novamente")
+            continue
 
-
-    elif user_action.startswith("exit"):
+    elif user_action.startswith("sair"):
         break
 
     else:
         print("You entered an invalid command")
 
-print("Bye!")
+print("Tchau!")
