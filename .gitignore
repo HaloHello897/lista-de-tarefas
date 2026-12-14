@@ -1,10 +1,7 @@
 /.venv/
 .idea
 bonus
-e1.py
-e2.py
-e3.py
-e4.py
+e
 weather.csv
 files
 journal
