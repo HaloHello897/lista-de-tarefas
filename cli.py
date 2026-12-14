@@ -4,6 +4,8 @@ from functions import get_todos, write_todos
 #import functions
 #using functions.get_todos()
 
+# cli = Command Line Interface
+
 
 now = time.strftime("%d %b, %Y %H:%M:%S")
 print("É dia", now)
