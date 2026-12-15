@@ -72,7 +72,7 @@ while True:
         try:
 
 
-            # or
+
             number = int(user_action[10:])
             todos = get_todos()
 
