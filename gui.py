@@ -2,6 +2,11 @@ import functions
 import FreeSimpleGUI as sg
 #the above means that instead of typing FreeSimpleGui you type sg
 import time
+import os
+
+if not os.path.exists("todos.txt"):
+    with open("todos.txt", "w") as file:
+        pass
 
 label = sg.Text("Digite uma tarefa")
 clock = sg.Text("", key="relógio")
