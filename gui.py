@@ -9,9 +9,14 @@ list_box = sg.Listbox(values=functions.get_todos(), key="tarefas",
                       enable_events=True, size=[45, 10])
 
 edit_button = sg.Button("Editar")
+complete_button = sg.Button("Completar")
+exit_button =sg.Button("Sair")
 
 window = sg.Window("Meu App de Tarefas",
-                   layout=[[label], [input_box, add_button] , [list_box, edit_button]],
+                   layout=[[label],
+                           [input_box, add_button],
+                           [list_box, edit_button, complete_button],
+                           [exit_button]],
                    font= ('Helvetica', 20))
 
 while True:
@@ -35,6 +40,18 @@ while True:
             todos[index] = new_todo
             functions.write_todos(todos)
             window["tarefas"].update(values=todos)
+
+        case "Completar":
+            todo_to_complete = values["tarefas"][0]
+            todos = functions.get_todos()
+            todos.remove(todo_to_complete)
+            functions.write_todos(todos)
+            window["tarefas"].update(values=todos)
+            window["tarefa"].update(value="")
+
+        case "Sair":
+            break
+
         case "tarefas":
             window["tarefa"].update(value=values["tarefas"][0])
         case sg.WIN_CLOSED:
